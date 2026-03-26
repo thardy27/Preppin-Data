@@ -1,0 +1,15 @@
+select
+    quarter(date)
+    ,split_part(store_bike,'-',1) as "Store"
+    ,case
+        when split_part(store_bike,'-',2) ilike '%Ro%' then 'Road'
+         when split_part(store_bike,'-',2) ilike '%Mou%' then 'Mountain'
+          when split_part(store_bike,'-',2) ilike '%Gr%' then 'Gravel'
+        end as "Bike" 
+    ,order_id
+    ,customer_age
+    ,bike_value
+    ,existing_customer
+    ,day(date)
+from pd2021_wk01
+    where order_id >10
