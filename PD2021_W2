@@ -1,0 +1,20 @@
+select
+    regexp_substr(model, '([A-Z])+') as "Brand"
+    ,bike_type
+    ,sum(quantity) as "Total Orders"
+    ,sum(value_per_bike*quantity) as "Order Value"
+    ,sum(value_per_bike*quantity)/sum(quantity) as "Avg Value Per Bike"
+from pd2021_wk02_bike_sales
+    group by "Brand"
+        , bike_type
+    ;
+select
+    regexp_substr(model, '([A-Z])+') as "Brand"
+    ,store
+    ,sum(value_per_bike*quantity) as "Total Order Value"
+    ,sum(quantity) as "Total Quantity Sold"
+    ,avg(to_date(shipping_date, 'dd/MM/yyyy')
+        -to_date(order_date, 'dd/mm/yyyy')) as "Avg Days to Ship"
+from pd2021_wk02_bike_sales
+    group by "Brand"
+        ,store
